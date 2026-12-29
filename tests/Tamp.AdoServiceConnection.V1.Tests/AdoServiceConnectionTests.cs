@@ -6,9 +6,8 @@ namespace Tamp.AdoServiceConnection.V1.Tests;
 
 /// <summary>
 /// Coverage for the orchestrator's argument-validation surface. The
-/// 6-step flow itself spans az + ADO REST + JSON parsing — that
-/// integration belongs in a consumer pipeline against a real ADO org
-/// + Azure tenant, not in unit tests that mock both layers.
+/// 6-step flow, with az and ADO replaced, is in <see cref="WifFlowTests"/>;
+/// a run against a real ADO org + Azure tenant belongs in a consumer pipeline.
 ///
 /// What IS unit-testable here:
 ///   - WifAzureRmRequest field equality + record semantics

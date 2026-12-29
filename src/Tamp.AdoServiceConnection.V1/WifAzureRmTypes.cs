@@ -30,8 +30,8 @@ public sealed record WifAzureRmRequest(
 
 /// <summary>
 /// Outputs from the 6-step orchestration. Capture this and persist it
-/// — the federated-credential subject is what's needed to add more
-/// trusted scopes later, and the app/SP IDs are what every <c>az role
+/// — the federated-credential issuer and subject are what's needed to
+/// recreate the trust later, and the app/SP IDs are what every <c>az role
 /// assignment</c> against this identity needs.
 /// </summary>
 public sealed record WifAzureRmResult(
@@ -40,4 +40,12 @@ public sealed record WifAzureRmResult(
     string ServicePrincipalObjectId,
     string ServiceConnectionId,
     string FederatedCredentialId,
-    string WifSubject);
+    string WifSubject)
+{
+    /// <summary>
+    /// The issuer Azure DevOps reported for the service connection, and the one the federated credential trusts:
+    /// <c>https://login.microsoftonline.com/&lt;tenant id&gt;/v2.0</c>, or
+    /// <c>https://vstoken.dev.azure.com/&lt;organization id&gt;</c> for a connection that still uses the Azure DevOps issuer.
+    /// </summary>
+    public string WifIssuer { get; init; } = "";
+}
